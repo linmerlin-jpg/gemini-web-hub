@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini Web Hub — 專案網頁分類總覽</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #131a2a;
+      --surface-hover: #1a2338;
+      --border: #24304a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-bg: rgba(56, 189, 248, 0.12);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --surface-hover: #f1f5f9;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --muted: #64748b;
+        --accent: #0284c7;
+        --accent-bg: rgba(2, 132, 199, 0.1);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.25rem;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0.25rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .search-box {
+      width: 100%;
+      max-width: 300px;
+      padding: 0.55rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.875rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+    .tab-btn.active {
+      background: var(--accent-bg);
+      color: var(--accent);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .badge {
+      font-size: 0.75rem;
+      opacity: 0.85;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .card.hidden {
+      display: none;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+    }
+    .cat-pill {
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: var(--accent-bg);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .date {
+      color: var(--muted);
+    }
+    .card-title {
+      margin: 0;
+      font-size: 1.12rem;
+    }
+    .card-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      flex-grow: 1;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .tag {
+      font-size: 0.75rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .card-actions {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      margin-top: 0.4rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+    .link-primary {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .link-secondary {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      margin-left: auto;
+    }
+    .link-primary:hover, .link-secondary:hover {
+      text-decoration: underline;
+    }
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    .empty {
+      color: var(--muted);
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Gemini Web Hub</h1>
+        <p class="subtitle">跨專案網頁分類總覽 — Cloudflare Pages 自動發佈中心</p>
+      </div>
+      <input id="search" class="search-box" type="search" placeholder="搜尋專案名稱、分類或標籤..." aria-label="搜尋專案" />
+    </header>
+
+    <nav class="tabs" aria-label="網頁分類">
+      <button class="tab-btn active" data-cat="all">全部專案 <span class="badge">0</span></button><button class="tab-btn" data-cat="dashboards">儀表板與工具 <span class="badge">0</span></button><button class="tab-btn" data-cat="reports">報告與簡報 <span class="badge">0</span></button><button class="tab-btn" data-cat="prototypes">互動原型與展示 <span class="badge">0</span></button><button class="tab-btn" data-cat="docs">專案文件與知識庫 <span class="badge">0</span></button><button class="tab-btn" data-cat="landing">產品與活動頁面 <span class="badge">0</span></button>
+    </nav>
+
+    <main class="grid" id="grid">
+      <p class="empty">目前尚未收錄任何已發佈網頁。</p>
+    </main>
+
+    <footer>
+      最後更新：2026-12-21 01:19 UTC · Powered by Cloudflare Pages
+    </footer>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll(".tab-btn");
+    const cards = document.querySelectorAll(".card");
+    const searchInput = document.getElementById("search");
+    let currentCat = "all";
+
+    function applyFilter() {
+      const q = (searchInput.value || "").trim().toLowerCase();
+      cards.forEach((card) => {
+        const matchCat = currentCat === "all" || card.dataset.cat === currentCat;
+        const matchQuery = !q || (card.dataset.search || "").includes(q);
+        card.classList.toggle("hidden", !(matchCat && matchQuery));
+      });
+    }
+
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabs.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCat = btn.dataset.cat;
+        applyFilter();
+      });
+    });
+
+    searchInput.addEventListener("input", applyFilter);
+  </script>
+</body>
+</html>
