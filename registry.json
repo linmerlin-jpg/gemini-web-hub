@@ -1,1 +1,18 @@
-{"projects": []}
+{
+  "projects": [
+    {
+      "id": "hello-demo",
+      "title": "Cloudflare 自動發佈測試展示頁",
+      "category": "prototypes",
+      "description": "驗證跨專案獨立部屬至 Cloudflare Pages 並同步更新總覽分類索引的測試頁。",
+      "tags": [
+        "Demo",
+        "Cloudflare Pages",
+        "HTML"
+      ],
+      "url": "https://gemini-page-hello-demo.pages.dev",
+      "repo": "https://github.com/linmerlin-jpg/gemini-page-hello-demo",
+      "updated_at": "2026-12-21T01:27:53Z"
+    }
+  ]
+}
